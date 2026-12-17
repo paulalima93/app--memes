@@ -1,11 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>App Memes</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    
+    <div class="container">
+        <header>
+            <h1>Meme <span>App</span></h1>
+            <p>Busque qualquer reação na internet!</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="input-busca" placeholder="Ex: Gato..." autocomplete="off">
+            <button id="btn-buscar">Buscar</button>
+        </div>
+
+        <div class="result-area">
+            <p id="texto-loading" class="escondido">
+                Procurando os melhores memes... ⏳
+            </p>
+            <p id="texto-erro" class="escondido erro">
+                Ops! Não encontramos nada. Tente outra palavra! 😅
+            </p>
+            <div id="galeria-memes" class="galeria">
+                <img src="https://placehold.co/300x200/5B2A86/FFFFFF?text=Meme+1" alt="Meme de exemplo">
+                <img src="https://placehold.co/300x200/242038/FFFFFF?text=Meme+2" alt="Meme de exemplo">
+                <img src="https://placehold.co/300x200/F2A900/242038?text=Meme+3" alt="Meme de exemplo">
+                <img src="https://placehold.co/300x200/5B2A86/FFFFFF?text=Meme+4" alt="Meme de exemplo">
+                <img src="https://placehold.co/300x200/242038/FFFFFF?text=Meme+5" alt="Meme de exemplo">
+                <img src="https://placehold.co/300x200/F2A900/242038?text=Meme+6" alt="Meme de exemplo">
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-meme" class="modal-overlay escondido">
+        <div class="modal-content">
+            <button id="btn-fechar-modal">✖</button>
+            <img id="img-modal" src="" alt="Meme em destaque">
+            <p>Clique com o botão direito para salvar!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
