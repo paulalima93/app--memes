@@ -9,7 +9,13 @@ const imgModal = document.getElementById("img-modal");
 const btnFecharModal = document.getElementById("btn-fechar-modal");
 
 async function buscarMeme(termoDeBusca) {
-    const url = `https://api.giphy.com/v1/gifs/search?api_key=${API_KEY}&q=${termoDeBusca}&limit=12`;
+    let url;
+
+    if (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") {
+        url = `https://api.giphy.com/v1/gifs/search?api_key=${API_KEY}&q=${termoDeBusca}&limit=12`;
+    } else {
+        url = `/api/memes?q=${encodeURIComponent(termoDeBusca)}`;
+    }
 
     try {
         prepararTelaParaBusca();
