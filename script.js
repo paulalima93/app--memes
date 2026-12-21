@@ -3,7 +3,10 @@ const btnBuscar = document.getElementById("btn-buscar");
 const textoLoading = document.getElementById("texto-loading");
 const textoErro = document.getElementById("texto-erro");
 const galeria = document.getElementById("galeria-memes");
-
+//modal
+const modalMeme = document.getElementById("modal-meme");
+const imgModal = document.getElementById("img-modal");
+const btnFecharModal = document.getElementById("btn-fechar-modal");
 
 async function buscarMeme(termoDeBusca) {
     const url = `https://api.giphy.com/v1/gifs/search?api_key=${API_KEY}&q=${termoDeBusca}&limit=12`;
@@ -23,9 +26,12 @@ async function buscarMeme(termoDeBusca) {
         dados.data.forEach(gif => {
             const img = document.createElement("img");
             img.src = gif.images.fixed_height.url;
-            //O || serve como plano B: se algum GIF 
-            // vier sem título da API, ele usa "Meme gerado" no lugar!
             img.alt = gif.title || "Meme gerado";
+
+            img.addEventListener("click", () => {
+                imgModal.src = gif.images.original.url;
+                modalMeme.classList.remove("escondido");
+            });
 
             galeria.appendChild(img);
         });
@@ -55,6 +61,9 @@ inputBusca.addEventListener("keypress", (evento) => {
     }
 });
 
-
+btnFecharModal.addEventListener("click", () => {
+    modalMeme.classList.add("escondido");
+    imgModal.src = "";
+});
 
 
